@@ -1037,6 +1037,9 @@ instruksi = [
     "   7. Sheet 07_REKONSILIASI — atur bobot pendekatan (umumnya Pasar 70% : Biaya 30%)",
     "   8. Sheet 08_LOOKUP — kalibrasi tahunan oleh KJPP (tren pasar, RCN, UE)",
     "   9. Sheet 09_JENIS_NILAI — review semua basis nilai (Pasar, Wajar, Likuidasi, dll.)",
+    "  10. Sheet 10_ANALISIS_HBU — lengkapi 4 uji HBU (Legal, Fisik, Keuangan, Produktivitas)",
+    "  11. Sheet 11_FOTO_DOKUMENTASI — paste link/nama file foto inspeksi (min 8 foto)",
+    "  12. Sheet 12_VBA_MACRO — panduan & kode VBA untuk auto-generate laporan PDF",
     "",
     "VALIDASI SPI:",
     "   • Total Gross Adjustment (per pembanding) ≤ 25% — lihat baris 26 sheet 04_PASAR_ADJ",
@@ -1060,12 +1063,43 @@ for i, txt in enumerate(instruksi):
 
 
 # ============================================================
-# URUTAN SHEET
+# SHEET 11 — ANALISIS HBU
+# ============================================================
+from add_hbu import create_hbu_sheet
+create_hbu_sheet(wb, set_title, set_section, label, input_cell,
+                 formula_cell, result_cell, add_dv, fill_subhdr,
+                 font_subhdr, align_center, border_thin, font_small,
+                 font_normal, FMT_PCT, Alignment)
+
+# ============================================================
+# SHEET 12 — FOTO DOKUMENTASI
+# ============================================================
+from add_foto import create_foto_sheet
+create_foto_sheet(wb, set_title, set_section, label, input_cell,
+                  formula_cell, fill_subhdr, font_subhdr, font_small,
+                  font_normal, align_center, border_thin, Alignment)
+
+# ============================================================
+# SHEET 13 — VBA MACRO (Panduan + Kode)
+# ============================================================
+from add_vba import create_vba_sheet, save_vba_file
+create_vba_sheet(wb, set_title, set_section, label, input_cell,
+                 font_normal, font_small, fill_subhdr, font_subhdr,
+                 align_center, border_thin, Alignment, Font)
+
+# Simpan file .bas terpisah
+save_vba_file("mdl_GeneratePDF.bas")
+print("OK -> mdl_GeneratePDF.bas")
+
+
+# ============================================================
+# URUTAN SHEET (UPDATED — 13 sheets)
 # ============================================================
 order = [
     "00_INSTRUKSI", "01_COVER", "02_DATA_OBJEK", "03_CHECKLIST_BGN",
     "04_PASAR_ADJ", "05_BIAYA_RCN", "06_NILAI_TANAH", "07_REKONSILIASI",
-    "08_LOOKUP", "09_JENIS_NILAI"
+    "08_LOOKUP", "09_JENIS_NILAI", "10_ANALISIS_HBU",
+    "11_FOTO_DOKUMENTASI", "12_VBA_MACRO"
 ]
 wb._sheets = [wb[name] for name in order]
 wb.active = 0
@@ -1073,4 +1107,4 @@ wb.active = 0
 OUT = "Residential_Appraisal_Toolkit.xlsx"
 wb.save(OUT)
 print(f"OK -> {OUT}")
-print(f"Sheets: {wb.sheetnames}")
+print(f"Sheets ({len(wb.sheetnames)}): {wb.sheetnames}")
